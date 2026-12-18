@@ -117,6 +117,8 @@ jobs:
           if [[ "$RUNNER_ARCH" == "X64" ]]; then
             # Use the runner's LLVM to avoid a multi-hour source build on Intel.
             llvm_formula=llvm@20
+            # swtpm needs Homebrew Python, but the runner already has Python links in /usr/local.
+            brew install --skip-link python@3.15
           else
             llvm_formula=llvm
             deps+=("$llvm_formula")
