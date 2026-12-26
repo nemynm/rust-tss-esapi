@@ -903,7 +903,7 @@ mod test_policy_authorize_nv {
 
         let owner_nv_index_handle = context
             .tr_from_tpm_public(nv_index.into())
-            .map_or_else(|_| initial_owner_nv_index_handle, NvIndexHandle::from);
+            .map_or(initial_owner_nv_index_handle, NvIndexHandle::from);
         context
             .nv_undefine_space(Provision::Owner, owner_nv_index_handle)
             .expect("Call to nv_undefine_space failed");
