@@ -9,6 +9,33 @@
 This is the lower-level wrapper that exposes a minimal, low-level C
 interface to Rust to [TSS](https://github.com/tpm2-software/tpm2-tss).
 
+## Support
+
+### Supported platforms
+
+We actively support Linux on x86_64 and macOS on Apple Silicon (AArch64).
+Regular CI runs test both platforms and check cross-compilation for Linux
+on 32-bit ARM and AArch64.
+
+> **Intel macOS support is experimental.** We maintain it on a best-effort
+> basis as [Homebrew phases out Intel support](https://docs.brew.sh/Support-Tiers#future-macos-support).
+> To run the Intel tests, select **Also run macOS tests on Intel** when
+> manually starting the **Continuous Integration** workflow.
+
+### Pre-generated bindings
+
+The `tss-esapi-sys` crate ships pre-generated bindings for the following
+targets, including some we don't actively support.
+
+| Operating system | Architecture |
+|---|---|
+| Linux | [x86_64](src/bindings/x86_64-unknown-linux-gnu.rs), [AArch64](src/bindings/aarch64-unknown-linux-gnu.rs), [ARM 32-bit](src/bindings/arm-unknown-linux-gnueabi.rs), [RISC-V 64](src/bindings/riscv64gc-unknown-linux-gnu.rs) |
+| macOS | [Apple Silicon](src/bindings/aarch64-apple-darwin.rs), [Intel](src/bindings/x86_64-apple-darwin.rs) |
+| Windows (MSVC) | [x86_64](src/bindings/x86_64-pc-windows-msvc.rs), [AArch64](src/bindings/aarch64-pc-windows-msvc.rs) |
+
+For other targets, you can enable the `generate-bindings` feature to generate
+bindings at build time. See [Dependencies](#dependencies) for details.
+
 ## Dependencies
 
 This crate exposes an interface for the TSS Enhanced System API and thus
