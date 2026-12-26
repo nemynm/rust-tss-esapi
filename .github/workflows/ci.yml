@@ -1,9 +1,17 @@
 name: Continuous Integration
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_intel:
+        description: Also run macOS tests on Intel
+        type: boolean
+        default: false
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -98,7 +106,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, macos-26-intel]
+        runner: ${{ fromJSON(inputs.run_intel && '["macos-26","macos-26-intel"]' || '["macos-26"]') }}
         mode: [bundled, dynamic]
         include:
           - mode: bundled
